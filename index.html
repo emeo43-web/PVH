@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Find Your American Dream Style — Tommy Hilfiger</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --red: #C8102E;
+  --navy: #001489;
+  --white: #FFFFFF;
+  --gold: #D4A017;
+  --bg: #F4F1EC;
+  --card: #FFFFFF;
+  --text: #0A0A0A;
+  --muted: #888;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;min-height:100%;background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);overflow-x:hidden;}
+
+/* ── PROGRESS BAR ── */
+#progress-wrap{
+  position:fixed;top:0;left:0;width:100%;height:4px;background:rgba(0,20,137,0.12);z-index:100;
+}
+#progress-bar{height:100%;background:var(--red);transition:width .5s cubic-bezier(.4,0,.2,1);width:0%;}
+
+/* ── CONTAINER ── */
+.container{
+  max-width:480px;margin:0 auto;min-height:100vh;
+  display:flex;flex-direction:column;
+  padding:0 0 40px;
+  position:relative;
+}
+
+/* ── SCREEN ── */
+.screen{
+  display:none;flex-direction:column;align-items:center;
+  padding:24px 24px 32px;min-height:100vh;
+  animation:fadeUp .45s cubic-bezier(.4,0,.2,1) forwards;
+}
+.screen.active{display:flex;}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── LOGO STRIP ── */
+.logo-strip{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0 20px;
+}
+.logo-text{
+  font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;
+  color:var(--navy);
+}
+.flag-mini{display:flex;flex-direction:column;width:24px;height:16px;overflow:hidden;border:1.5px solid var(--navy);}
+.flag-mini span{flex:1;}
+.flag-mini span:nth-child(1){background:var(--red);}
+.flag-mini span:nth-child(2){background:var(--white);}
+.flag-mini span:nth-child(3){background:var(--navy);}
+
+/* ── ENTRY SCREEN ── */
+#screen-entry{
+  background:var(--navy);
+  justify-content:space-between;
+  padding:0;overflow:hidden;
+}
+.entry-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 110% 0%, rgba(200,16,46,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at -10% 100%, rgba(200,16,46,0.2) 0%, transparent 60%),
+    var(--navy);
+}
+.entry-stripes{
+  position:absolute;bottom:0;left:0;right:0;height:8px;
+  display:flex;
+}
+.entry-stripes span{flex:1;}
+.entry-stripes span:nth-child(1){background:var(--red);}
+.entry-stripes span:nth-child(2){background:var(--white);}
+.entry-stripes span:nth-child(3){background:var(--navy);}
+
+.entry-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;flex:1;
+  padding:40px 28px 60px;text-align:center;
+  gap:0;
+}
+.entry-eyebrow{
+  font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:6px;
+  color:rgba(255,255,255,0.5);margin-bottom:20px;
+}
+.entry-title{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(44px,14vw,64px);
+  color:var(--white);line-height:.92;
+  text-align:center;
+  text-shadow:4px 4px 0 rgba(200,16,46,0.6);
+  margin-bottom:8px;
+}
+.entry-title em{color:var(--red);font-style:normal;}
+.entry-sub{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(16px,5vw,22px);
+  color:rgba(255,255,255,0.65);letter-spacing:3px;margin-bottom:36px;
+}
+.entry-desc{
+  font-size:14px;color:rgba(255,255,255,0.55);line-height:1.6;
+  max-width:280px;margin-bottom:40px;
+}
+.btn-primary{
+  background:var(--red);color:var(--white);border:none;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;
+  padding:16px 44px;cursor:pointer;
+  box-shadow:4px 4px 0 #8b0000;
+  transition:transform .1s,box-shadow .1s;
+  border-radius:2px;
+}
+.btn-primary:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #8b0000;}
+
+/* ── QUESTION SCREEN ── */
+.q-top{width:100%;margin-bottom:8px;}
+.q-counter{
+  font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;
+  color:var(--muted);margin-bottom:12px;
+}
+.q-label{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(26px,8vw,36px);
+  line-height:1.05;color:var(--navy);
+  margin-bottom:6px;
+}
+.q-hint{font-size:13px;color:var(--muted);margin-bottom:28px;}
+
+/* ── OPTIONS GRID ── */
+.options-grid{
+  width:100%;display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.opt{
+  background:var(--card);border:2px solid #E8E4DC;
+  border-radius:4px;padding:18px 14px;
+  cursor:pointer;text-align:left;
+  transition:border-color .2s,transform .15s,box-shadow .2s;
+  display:flex;flex-direction:column;gap:8px;
+  position:relative;overflow:hidden;
+}
+.opt:hover,.opt:focus{
+  border-color:var(--navy);
+  box-shadow:3px 3px 0 var(--navy);
+  transform:translate(-1px,-1px);
+  outline:none;
+}
+.opt.selected{
+  border-color:var(--red);
+  box-shadow:3px 3px 0 var(--red);
+  transform:translate(-1px,-1px);
+  background:#fff8f8;
+}
+.opt-icon{font-size:28px;line-height:1;}
+.opt-label{
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;
+  color:var(--navy);line-height:1.2;
+}
+.opt-sub{font-size:11px;color:var(--muted);line-height:1.4;}
+.opt-check{
+  position:absolute;top:8px;right:8px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--red);display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .2s;
+}
+.opt-check::after{content:'✓';color:#fff;font-size:11px;font-weight:700;}
+.opt.selected .opt-check{opacity:1;}
+
+/* full-width option for single-column questions */
+.options-list{width:100%;display:flex;flex-direction:column;gap:10px;}
+.opt-row{
+  background:var(--card);border:2px solid #E8E4DC;
+  border-radius:4px;padding:16px 18px;
+  cursor:pointer;display:flex;align-items:center;gap:14px;
+  transition:border-color .2s,transform .15s,box-shadow .2s;
+  position:relative;
+}
+.opt-row:hover,.opt-row:focus{border-color:var(--navy);box-shadow:3px 3px 0 var(--navy);transform:translate(-1px,-1px);outline:none;}
+.opt-row.selected{border-color:var(--red);box-shadow:3px 3px 0 var(--red);transform:translate(-1px,-1px);background:#fff8f8;}
+.opt-row .opt-icon{font-size:24px;}
+.opt-row .opt-label{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;color:var(--navy);}
+.opt-row .opt-check{position:static;opacity:0;margin-left:auto;flex-shrink:0;}
+.opt-row.selected .opt-check{opacity:1;}
+
+.btn-next{
+  margin-top:28px;width:100%;
+  background:var(--navy);color:var(--white);border:none;
+  font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;
+  padding:16px;cursor:pointer;
+  box-shadow:4px 4px 0 #000830;
+  transition:transform .1s,box-shadow .1s,opacity .2s;
+  border-radius:2px;opacity:.4;pointer-events:none;
+}
+.btn-next.enabled{opacity:1;pointer-events:all;}
+.btn-next.enabled:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000830;}
+
+/* ── LOADING / CALCULATING ── */
+#screen-loading{background:var(--navy);justify-content:center;align-items:center;gap:20px;}
+.loading-title{
+  font-family:'Anton',sans-serif;font-size:clamp(28px,9vw,42px);
+  color:var(--white);text-align:center;line-height:1;
+}
+.loading-sub{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:4px;color:rgba(255,255,255,0.5);}
+.loader-dots{display:flex;gap:10px;margin-top:8px;}
+.loader-dots span{
+  width:10px;height:10px;border-radius:50%;background:var(--red);
+  animation:dotBounce .9s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2){animation-delay:.15s;}
+.loader-dots span:nth-child(3){animation-delay:.3s;}
+@keyframes dotBounce{0%,80%,100%{transform:scale(0.6);opacity:.5;}40%{transform:scale(1.1);opacity:1;}}
+
+/* ── RESULT SCREEN ── */
+#screen-result{background:var(--bg);padding-top:0;}
+.result-hero{
+  width:100%;background:var(--navy);
+  padding:40px 28px 32px;text-align:center;
+  position:relative;overflow:hidden;margin-bottom:0;
+}
+.result-hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--red) 0%,var(--white) 50%,var(--navy) 100%);
+}
+.result-eyebrow{
+  font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:5px;
+  color:rgba(255,255,255,0.45);margin-bottom:12px;
+}
+.result-archetype{
+  font-family:'Anton',sans-serif;
+  font-size:clamp(30px,9.5vw,46px);
+  color:var(--white);line-height:1;
+  text-shadow:3px 3px 0 var(--red);margin-bottom:10px;
+}
+.result-tagline{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,4.5vw,18px);
+  color:var(--red);letter-spacing:2px;margin-bottom:16px;
+}
+.result-desc{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;max-width:300px;margin:0 auto;}
+
+.result-traits{
+  width:100%;padding:20px 24px;display:flex;flex-direction:column;gap:10px;
+}
+.trait{display:flex;align-items:center;gap:12px;}
+.trait-bar-wrap{flex:1;height:6px;background:#E8E4DC;border-radius:3px;overflow:hidden;}
+.trait-bar{height:100%;background:var(--red);border-radius:3px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+.trait-label{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:1px;color:var(--navy);min-width:80px;}
+.trait-val{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--muted);min-width:32px;text-align:right;}
+
+/* ── BOARDING PASS ── */
+.pass-wrap{width:100%;padding:0 24px 8px;}
+.pass{
+  background:linear-gradient(135deg,#001260 0%,#000c3a 100%);
+  border-radius:8px;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,20,137,0.25);
+  border:1.5px solid rgba(255,255,255,0.1);
+}
+.pass-header{
+  background:var(--red);padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.pass-header-left{display:flex;flex-direction:column;}
+.pass-brand{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:4px;color:rgba(255,255,255,0.7);}
+.pass-title{font-family:'Anton',sans-serif;font-size:22px;color:var(--white);line-height:1;}
+.pass-badge{
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);
+  padding:4px 10px;border-radius:2px;
+  font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:3px;color:var(--white);
+}
+.pass-body{padding:16px 18px;display:flex;gap:16px;align-items:flex-start;}
+.pass-qr{
+  width:72px;height:72px;min-width:72px;
+  background:var(--white);padding:5px;
+  display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:1.5px;
+}
+.pass-qr-cell{border-radius:1px;}
+.pass-info{flex:1;display:flex;flex-direction:column;gap:6px;}
+.pass-row{display:flex;flex-direction:column;}
+.pass-lbl{font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:3px;color:rgba(255,255,255,0.4);}
+.pass-val{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--white);letter-spacing:1px;}
+.pass-divider{
+  margin:0 18px;border:none;border-top:1px dashed rgba(255,255,255,0.15);
+  position:relative;
+}
+.pass-divider::before,.pass-divider::after{
+  content:'';position:absolute;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;border-radius:50%;background:#0B1230;
+}
+.pass-divider::before{left:-25px;}
+.pass-divider::after{right:-25px;}
+.pass-footer{
+  padding:10px 18px;display:flex;align-items:center;justify-content:space-between;
+}
+.pass-barcode{display:flex;gap:2px;align-items:flex-end;}
+.pass-barcode span{background:rgba(255,255,255,0.6);display:block;}
+.pass-serial{font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.3);}
+.pass-bottom-strip{
+  height:6px;
+  background:linear-gradient(90deg,var(--red) 0 33%,var(--white) 33% 66%,var(--navy) 66% 100%);
+}
+
+.result-cta{
+  width:100%;padding:16px 24px 0;display:flex;flex-direction:column;gap:10px;
+}
+.btn-share{
+  width:100%;background:transparent;color:var(--navy);
+  border:2px solid var(--navy);
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;
+  padding:14px;cursor:pointer;border-radius:2px;
+  transition:background .2s,color .2s;
+}
+.btn-share:active{background:var(--navy);color:var(--white);}
+.btn-restart{
+  width:100%;background:transparent;color:var(--muted);border:none;
+  font-family:'DM Sans',sans-serif;font-size:13px;
+  padding:8px;cursor:pointer;text-decoration:underline;
+}
+</style>
+</head>
+<body>
+
+<div id="progress-wrap"><div id="progress-bar"></div></div>
+
+<div class="container">
+
+  <!-- ══ ENTRY ══════════════════════════════ -->
+  <div class="screen active" id="screen-entry">
+    <div class="entry-bg"></div>
+    <div class="entry-stripes"><span></span><span></span><span></span></div>
+    <div class="entry-content">
+      <div class="entry-eyebrow">TOMMY HILFIGER</div>
+      <div class="entry-title">FIND YOUR<br><em>AMERICAN</em><br>DREAM STYLE</div>
+      <div class="entry-sub">Tommy Passport Quiz</div>
+      <div class="entry-desc">4 domande per scoprire il tuo stile Tommy e sbloccare un'esperienza esclusiva.</div>
+      <button class="btn-primary" onclick="startQuiz()">START THE EXPERIENCE</button>
+    </div>
+  </div>
+
+  <!-- ══ Q1 — STILE ═════════════════════════ -->
+  <div class="screen" id="screen-q1">
+    <div class="logo-strip">
+      <div class="logo-text">TOMMY HILFIGER</div>
+      <div class="flag-mini"><span></span><span></span><span></span></div>
+    </div>
+    <div class="q-top">
+      <div class="q-counter">01 / 04</div>
+      <div class="q-label">Quale outfit ti rappresenta di più?</div>
+      <div class="q-hint">Scegli il tuo stile</div>
+    </div>
+    <div class="options-grid" id="opts-q1">
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q1','preppy')" data-q="q1" data-v="preppy">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🧥</div>
+        <div class="opt-label">Preppy Classico</div>
+        <div class="opt-sub">Blazer, polo, boat shoes</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q1','sporty')" data-q="q1" data-v="sporty">
+        <div class="opt-check"></div>
+        <div class="opt-icon">👟</div>
+        <div class="opt-label">Sporty Casual</div>
+        <div class="opt-sub">Track jacket, sneakers</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q1','street')" data-q="q1" data-v="street">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🧢</div>
+        <div class="opt-label">Street / Relaxed</div>
+        <div class="opt-sub">Oversized, logo in primo piano</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q1','minimal')" data-q="q1" data-v="minimal">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🤍</div>
+        <div class="opt-label">Minimal Clean</div>
+        <div class="opt-sub">Essenziale, linee pulite</div>
+      </div>
+    </div>
+    <button class="btn-next" id="next-q1" onclick="goTo('screen-q2',2)">NEXT →</button>
+  </div>
+
+  <!-- ══ Q2 — OCCASIONE ════════════════════ -->
+  <div class="screen" id="screen-q2">
+    <div class="logo-strip">
+      <div class="logo-text">TOMMY HILFIGER</div>
+      <div class="flag-mini"><span></span><span></span><span></span></div>
+    </div>
+    <div class="q-top">
+      <div class="q-counter">02 / 04</div>
+      <div class="q-label">Dove ti immagini a indossare Tommy?</div>
+      <div class="q-hint">Scegli il contesto</div>
+    </div>
+    <div class="options-list" id="opts-q2">
+      <div class="opt-row" tabindex="0" onclick="selectOpt(this,'q2','uni')" data-q="q2" data-v="uni">
+        <div class="opt-check"></div>
+        <div class="opt-icon">📚</div>
+        <div class="opt-label">Tutti i giorni all'università</div>
+      </div>
+      <div class="opt-row" tabindex="0" onclick="selectOpt(this,'q2','weekend')" data-q="q2" data-v="weekend">
+        <div class="opt-check"></div>
+        <div class="opt-icon">☀️</div>
+        <div class="opt-label">Weekend con gli amici</div>
+      </div>
+      <div class="opt-row" tabindex="0" onclick="selectOpt(this,'q2','events')" data-q="q2" data-v="events">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🌙</div>
+        <div class="opt-label">Serate ed eventi</div>
+      </div>
+      <div class="opt-row" tabindex="0" onclick="selectOpt(this,'q2','travel')" data-q="q2" data-v="travel">
+        <div class="opt-check"></div>
+        <div class="opt-icon">✈️</div>
+        <div class="opt-label">Viaggi ed esplorazioni in città</div>
+      </div>
+    </div>
+    <button class="btn-next" id="next-q2" onclick="goTo('screen-q3',3)">NEXT →</button>
+  </div>
+
+  <!-- ══ Q3 — PERSONALITÀ ══════════════════ -->
+  <div class="screen" id="screen-q3">
+    <div class="logo-strip">
+      <div class="logo-text">TOMMY HILFIGER</div>
+      <div class="flag-mini"><span></span><span></span><span></span></div>
+    </div>
+    <div class="q-top">
+      <div class="q-counter">03 / 04</div>
+      <div class="q-label">Scegli la tua energia</div>
+      <div class="q-hint">Qual è la tua vibe?</div>
+    </div>
+    <div class="options-grid" id="opts-q3">
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q3','confident')" data-q="q3" data-v="confident">
+        <div class="opt-check"></div>
+        <div class="opt-icon">⚡</div>
+        <div class="opt-label">Sicuro di sé</div>
+        <div class="opt-sub">Entri e prendi la scena</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q3','chill')" data-q="q3" data-v="chill">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🌊</div>
+        <div class="opt-label">Rilassato</div>
+        <div class="opt-sub">Easy, senza sforzo</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q3','creative')" data-q="q3" data-v="creative">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🎨</div>
+        <div class="opt-label">Creativo</div>
+        <div class="opt-sub">Mix inaspettati</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q3','bold')" data-q="q3" data-v="bold">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🔥</div>
+        <div class="opt-label">Audace</div>
+        <div class="opt-sub">Nessun compromesso</div>
+      </div>
+    </div>
+    <button class="btn-next" id="next-q3" onclick="goTo('screen-q4',4)">NEXT →</button>
+  </div>
+
+  <!-- ══ Q4 — ENGAGEMENT ════════════════════ -->
+  <div class="screen" id="screen-q4">
+    <div class="logo-strip">
+      <div class="logo-text">TOMMY HILFIGER</div>
+      <div class="flag-mini"><span></span><span></span><span></span></div>
+    </div>
+    <div class="q-top">
+      <div class="q-counter">04 / 04</div>
+      <div class="q-label">Scegli la tua meta del sogno americano</div>
+      <div class="q-hint">Dove vivi il tuo sogno?</div>
+    </div>
+    <div class="options-grid" id="opts-q4">
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q4','nyc')" data-q="q4" data-v="nyc">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🗽</div>
+        <div class="opt-label">New York City</div>
+        <div class="opt-sub">Il sogno originale</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q4','la')" data-q="q4" data-v="la">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🌴</div>
+        <div class="opt-label">Los Angeles</div>
+        <div class="opt-sub">Sole e cultura</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q4','miami')" data-q="q4" data-v="miami">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🌊</div>
+        <div class="opt-label">Miami</div>
+        <div class="opt-sub">Vibrante e audace</div>
+      </div>
+      <div class="opt" tabindex="0" onclick="selectOpt(this,'q4','boston')" data-q="q4" data-v="boston">
+        <div class="opt-check"></div>
+        <div class="opt-icon">🏛️</div>
+        <div class="opt-label">Boston</div>
+        <div class="opt-sub">Heritage e classe</div>
+      </div>
+    </div>
+    <button class="btn-next" id="next-q4" onclick="calculateResult()">SEE MY STYLE →</button>
+  </div>
+
+  <!-- ══ LOADING ════════════════════════════ -->
+  <div class="screen" id="screen-loading">
+    <div class="loading-title">CALCULATING<br>YOUR STYLE…</div>
+    <div class="loading-sub">TOMMY PASSPORT IN PROGRESS</div>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- ══ RESULT ══════════════════════════════ -->
+  <div class="screen" id="screen-result">
+    <div class="result-hero">
+      <div class="result-eyebrow">YOUR TOMMY STYLE IS</div>
+      <div class="result-archetype" id="result-name">THE MODERN PREP EXPLORER</div>
+      <div class="result-tagline" id="result-tagline">Classic Style · Contemporary Edge</div>
+      <div class="result-desc" id="result-desc">Classic style with a contemporary edge. You blend heritage American prep with modern energy — confident, versatile, always on point.</div>
+    </div>
+
+    <div class="result-traits" id="result-traits"></div>
+
+    <div class="pass-wrap">
+      <div class="pass">
+        <div class="pass-header">
+          <div class="pass-header-left">
+            <div class="pass-brand">TOMMY HILFIGER</div>
+            <div class="pass-title">TOMMY BUS PASS</div>
+          </div>
+          <div class="pass-badge">BOARDING</div>
+        </div>
+        <div class="pass-body">
+          <div class="pass-qr" id="pass-qr"></div>
+          <div class="pass-info">
+            <div class="pass-row">
+              <div class="pass-lbl">DESTINAZIONE</div>
+              <div class="pass-val">TOMMY STORE · ROMA</div>
+            </div>
+            <div class="pass-row">
+              <div class="pass-lbl">DATA</div>
+              <div class="pass-val">10 APR 2026</div>
+            </div>
+            <div class="pass-row">
+              <div class="pass-lbl">POSTO</div>
+              <div class="pass-val" id="pass-seat">TOP 50 WINNER</div>
+            </div>
+          </div>
+        </div>
+        <hr class="pass-divider">
+        <div class="pass-footer">
+          <div class="pass-barcode" id="pass-barcode"></div>
+          <div class="pass-serial" id="pass-serial">TH-PASS-0000000</div>
+        </div>
+        <div class="pass-bottom-strip"></div>
+      </div>
+    </div>
+
+    <div class="result-cta">
+      <button class="btn-primary" style="width:100%;font-size:16px;letter-spacing:3px;" onclick="alert('Mostra questo pass all\'hostess del Tommy Bus per salire a bordo! 🚌')">🚌 UNLOCK MY TOMMY BUS TICKET</button>
+      <button class="btn-restart" onclick="restart()">Ricomincia il quiz →</button>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ── State ─────────────────────────────────────
+const answers = {};
+const totalQ = 4;
+
+// ── Archetypes ────────────────────────────────
+const archetypes = {
+  preppy: {
+    name: 'THE MODERN PREP EXPLORER',
+    tagline: 'Classic Style · Contemporary Edge',
+    desc: 'Heritage americano con un twist contemporaneo. Sai mixare il classico con il moderno — blazer su sneakers, polo con attitude.',
+    traits: [{l:'Heritage',v:90},{l:'Style',v:85},{l:'Edge',v:65},{l:'Energy',v:70}],
+    seat: 'HERITAGE CLASS'
+  },
+  sporty: {
+    name: 'THE ATHLETIC DREAMER',
+    tagline: 'Performance Meets Street Culture',
+    desc: 'Dinamico e sempre in movimento. Il tuo stile parla di energia, comfort e quella sporty attitude che Tommy ha fatto iconica.',
+    traits: [{l:'Energy',v:95},{l:'Comfort',v:88},{l:'Street',v:72},{l:'Edge',v:68}],
+    seat: 'SPORT CLASS'
+  },
+  street: {
+    name: 'THE HYPE NEXT GEN',
+    tagline: 'Street Culture · Tommy DNA',
+    desc: 'Gen Z nel DNA. Rendi ogni outfit una dichiarazione. Il Tommy Twist è il tuo linguaggio: logo bold, layering audace, nessun compromesso.',
+    traits: [{l:'Hype',v:96},{l:'Bold',v:90},{l:'Creative',v:85},{l:'Street',v:92}],
+    seat: 'HYPE CLASS'
+  },
+  minimal: {
+    name: 'THE CLEAN SLATE ICON',
+    tagline: 'Less is More · Always',
+    desc: 'Eleganza senza sforzo. Scegli con attenzione, indossi con precisione. Il tuo stile è una selezione curata — ogni pezzo conta.',
+    traits: [{l:'Refined',v:94},{l:'Edit',v:88},{l:'Classic',v:78},{l:'Minimal',v:96}],
+    seat: 'PREMIUM CLASS'
+  }
+};
+
+function getArchetype(){
+  const s = answers.q1 || 'preppy';
+  return archetypes[s] || archetypes.preppy;
+}
+
+// ── Navigation ────────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+    s.style.animation='none';
+  });
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  void el.offsetWidth;
+  el.style.animation='';
+  window.scrollTo(0,0);
+}
+
+function updateProgress(step){
+  const pct = step === 0 ? 0 : (step/totalQ)*100;
+  document.getElementById('progress-bar').style.width = pct+'%';
+}
+
+function startQuiz(){
+  showScreen('screen-q1');
+  updateProgress(0);
+}
+
+function goTo(screenId, step){
+  showScreen(screenId);
+  updateProgress(step-1);
+}
+
+// ── Option selection ──────────────────────────
+function selectOpt(el, q, val){
+  const container = el.closest('.options-grid, .options-list');
+  container.querySelectorAll('.opt, .opt-row').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[q] = val;
+  const btn = document.getElementById('next-'+q);
+  if(btn) btn.classList.add('enabled');
+}
+
+// ── Calculate & show result ───────────────────
+function calculateResult(){
+  showScreen('screen-loading');
+  updateProgress(4);
+  setTimeout(()=>{
+    buildResult();
+    showScreen('screen-result');
+  }, 2200);
+}
+
+function buildResult(){
+  const arch = getArchetype();
+  document.getElementById('result-name').textContent = arch.name;
+  document.getElementById('result-tagline').textContent = arch.tagline;
+  document.getElementById('result-desc').textContent = arch.desc;
+  document.getElementById('pass-seat').textContent = arch.seat;
+
+  // traits
+  const traitsEl = document.getElementById('result-traits');
+  traitsEl.innerHTML = '';
+  arch.traits.forEach(t=>{
+    const row = document.createElement('div');
+    row.className = 'trait';
+    row.innerHTML = `
+      <div class="trait-label">${t.l}</div>
+      <div class="trait-bar-wrap"><div class="trait-bar" style="width:0%" data-w="${t.v}%"></div></div>
+      <div class="trait-val">${t.v}%</div>`;
+    traitsEl.appendChild(row);
+  });
+  setTimeout(()=>{
+    document.querySelectorAll('.trait-bar').forEach(b=>{b.style.width=b.dataset.w;});
+  }, 200);
+
+  // QR
+  buildQR();
+
+  // barcode
+  buildBarcode();
+
+  // serial
+  const serial = 'TH-' + answers.q4?.toUpperCase().slice(0,3) + '-' + String(Math.floor(Math.random()*9999999)).padStart(7,'0');
+  document.getElementById('pass-serial').textContent = serial;
+}
+
+function buildQR(){
+  const grid = document.getElementById('pass-qr');
+  grid.innerHTML='';
+  const pat=[1,1,1,0,1,1,1,1,0,1,0,1,0,1,1,0,1,1,1,0,1,0,1,0,0,0,1,0,1,0,1,1,1,0,1,1,0,1,0,1,0,1,1,1,1,0,1,1,1];
+  pat.forEach(v=>{
+    const c=document.createElement('div');
+    c.className='pass-qr-cell';
+    c.style.background=v?'#001489':'#fff';
+    grid.appendChild(c);
+  });
+}
+
+function buildBarcode(){
+  const bc = document.getElementById('pass-barcode');
+  bc.innerHTML='';
+  for(let i=0;i<32;i++){
+    const bar = document.createElement('span');
+    const w = i%5===0?3:i%3===0?2:1;
+    const h = 14+Math.random()*8;
+    bar.style.cssText=`width:${w}px;height:${h}px;`;
+    bc.appendChild(bar);
+  }
+}
+
+function restart(){
+  Object.keys(answers).forEach(k=>delete answers[k]);
+  document.querySelectorAll('.opt,.opt-row').forEach(o=>o.classList.remove('selected'));
+  document.querySelectorAll('.btn-next').forEach(b=>b.classList.remove('enabled'));
+  updateProgress(0);
+  showScreen('screen-entry');
+}
+</script>
+</body>
+</html>
